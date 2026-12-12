@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самая лучшая встреча ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(140deg,#ffe0ed,#ffc2d9,#fff0f5);
+ font-family:Georgia,serif;
+ display:flex;align-items:center;justify-content:center;
+ color:#a52d65;text-align:center;padding:15px;
+}
+.card{
+ width:100%;max-width:520px;
+ background:#ffffffbb;border-radius:28px;
+ padding:25px 18px;box-shadow:0 10px 40px #d65b8b55;
+}
+h1{color:#ed4c91}
+.scene{font-size:85px;margin:25px 0;animation:appear 1s}
+p{font-size:19px;line-height:1.5;min-height:60px}
+button{
+ background:#f45b9b;color:white;border:0;
+ border-radius:30px;padding:15px 25px;
+ font-size:17px;margin-top:15px;cursor:pointer;
+ box-shadow:0 5px 15px #e77da5;
+}
+button:active{transform:scale(.95)}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;animation:fall 5s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes appear{
+ from{opacity:0;transform:scale(.7)}
+ to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="card">
+<h1>Наша встреча ❤️</h1>
+<div class="scene" id="picture">👩‍👦</div>
+<h2 id="title">Спустя 2 месяца...</h2>
+<p id="story">
+Мама наконец-то встречает своего любимого сына.
+Она так долго ждала этого момента...
+</p>
+<button onclick="nextScene()" id="next">Продолжить ❤️</button>
+</div>
+
+<script>
+const scenes=[
+{
+ picture:"🤗❤️🤗",
+ title:"Долгожданные объятия",
+ story:"Мама крепко обнимает сына. Сын обнимает маму в ответ. Они так соскучились друг по другу!"
+},
+{
+ picture:"👩‍👦🎁",
+ title:"Мамин сюрприз",
+ story:"Мама достаёт большую красивую коробку. «У меня для тебя кое-что есть!» — говорит она."
+},
+{
+ picture:"🎁✨",
+ title:"Что же внутри?",
+ story:"Сын открывает коробку... И не может поверить своим глазам!"
+},
+{
+ picture:"🥽🎮",
+ title:"Meta Quest 3!",
+ story:"Внутри лежат долгожданные VR-очки! Сын очень счастлив и скорее достаёт подарок."
+},
+{
+ picture:"👦🥽",
+ title:"Новая реальность",
+ story:"Сын надевает VR-очки и начинает играть. Перед ним открывается целый новый мир!"
+},
+{
+ picture:"👩🏻‍🦰💗👦🥽",
+ title:"Самое главное",
+ story:"Мама смотрит на счастливого сына и улыбается. Для неё самое большое счастье — видеть его радость. ❤️"
+},
+{
+ picture:"❤️🌸❤️",
+ title:"Я тебя люблю, мама!",
+ story:"Спасибо тебе за всё. Ты самая лучшая мама на свете! Эта встреча навсегда останется в сердце."
+}
+];
+
+let current=0;
+
+function nextScene(){
+ if(current>=scenes.length)return;
+ const s=scenes[current];
+ document.getElementById("picture").innerText=s.picture;
+ document.getElementById("title").innerText=s.title;
+ document.getElementById("story").innerText=s.story;
+ current++;
+ document.getElementById("next").innerText=
+ current===scenes.length?"Начать сначала ❤️":"Дальше ❤️";
+ if(current===scenes.length){
+ document.getElementById("next").onclick=()=>location.reload();
+ }
+}
+
+for(let i=0;i<20;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText="🌸";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*5+"s";
+ h.style.fontSize="20px";
+ document.getElementById("hearts").appendChild(h);
+}
+</script>
+</body>
+</html>
